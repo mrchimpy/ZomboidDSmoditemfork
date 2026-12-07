@@ -128,4 +128,14 @@ byName = {}
 for _, it in ipairs(B42.snapshotInventory(player).items) do byName[it.name] = it end
 check(meat._aged and byName.Steak.freshness == "stale", "food catches up on its age before we read it")
 check(shirt._dried == true, "clothing's wetness too, as the game's window does")
+local function shirtWithColor(id, r, g, b)
+  local shirt = item(id, "Shirt", "Clothing", "Clothing")
+  shirt.getTex = function() return { getName = function() return "Item_Shirt" end } end
+  shirt.getR, shirt.getG, shirt.getB = function() return r end, function() return g end, function() return b end
+  return shirt
+end
+items = { shirtWithColor(41, 1, 0, 0), shirtWithColor(42, 0, 0, 1) }
+local shirts = B42.snapshotInventory(player).items
+check(shirts[1].icon == "_wear/ff0000/Item_Shirt" and shirts[2].icon == "_wear/0000ff/Item_Shirt",
+  "garments sharing a texture keep their individual colors")
 print("ALL LUA CHECKS PASSED")

@@ -26,6 +26,18 @@ local function iconName(item)
     return nil
 end
 
+-- DrawItemIcon uses the individual item's RGB, either on the whole icon or on its color mask.
+local function clothingIcon(item)
+    local base = iconName(item)
+    if not base or not instanceof(item, "Clothing") then return base end
+    local r, g, b = try(item, "getR"), try(item, "getG"), try(item, "getB")
+    if not r or not g or not b then return base end
+    local mask = Util.textureFileName(try(try(item, "getTextureColorMask"), "getName"))
+    if r == 1 and g == 1 and b == 1 and not mask then return base end
+    local function byte(v) return math.floor(math.min(1, math.max(0, v)) * 255 + 0.5) end
+    return string.format("_wear/%02x%02x%02x/", byte(r), byte(g), byte(b)) .. base .. (mask and "/" .. mask or "")
+end
+
 --- What's in the player's hands: read once per container, not once per item.
 local function handsOf(player)
     return { primary = try(player, "getPrimaryHandItem"), secondary = try(player, "getSecondaryHandItem") }
@@ -231,7 +243,7 @@ function Items.describe(player, item, inInventory, hands)
         read = done(player, item) or nil,
         -- "Set Unwanted" in the game's menu (More): its inventory greys these out.
         unwanted = try(item, "isUnwanted", player) == true or nil,
-        icon = iconName(item),
+        icon = clothingIcon(item),
         weight = round(try(item, "getActualWeight"), 2),
         condition = condition(item),
         equipped = equipped,

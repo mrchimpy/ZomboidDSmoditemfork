@@ -76,13 +76,13 @@ local closeDoor, openDoorCmd = ISButtonPrompt.cmdCloseVehicleDoor, ISButtonPromp
 
 -- The prompt looks the command up on ISButtonPrompt each time, so the wrapper is what runs.
 ISButtonPrompt.cmdShowLoot(prompt)
-check(#opened == 0 and shown[1].panel == "inventory" and shown[1].container == ids["Drawer"],
+check(#opened == 0 and shown[1].toggleDeck and shown[1].panel == "inventory" and shown[1].container == ids["Drawer"],
   "Loot shows the container the game's loot window has selected, with the snapshot's id")
 ISButtonPrompt.cmdShowInventory(prompt)
-check(#opened == 0 and shown[2].container == ids["Inventory"], "Inventory shows the main inventory")
+check(#opened == 0 and shown[2].toggleDeck and shown[2].container == ids["Inventory"], "Inventory shows the main inventory")
 
 openDoor("TrunkDoor"):selectContainerInLootWindow()
-check(#opened == 0 and shown[3].container == require("ZomboidDS/Adapters/B42/Containers").idOf(trunk),
+check(#opened == 0 and not shown[3].toggleDeck and shown[3].container == require("ZomboidDS/Adapters/B42/Containers").idOf(trunk),
   "opening a trunk shows it in the app instead of the game's loot window, with the snapshot's id")
 check(forced == trunk, "and the game's loot window still selects it")
 openDoor("DoorFrontLeft"):selectContainerInLootWindow()

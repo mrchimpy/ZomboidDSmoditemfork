@@ -407,7 +407,7 @@ function B42.redirectGameWindows(onShow, appThere)
         return function(self, ...)
             local ok, handled = pcall(function()
                 local container = containerFor(self.player)
-                return onShow(self.player, { panel = "inventory", container = container and Containers.idOf(container) or nil })
+                return onShow(self.player, { panel = "inventory", toggleDeck = true, container = container and Containers.idOf(container) or nil })
             end)
             if ok and handled then
                 return

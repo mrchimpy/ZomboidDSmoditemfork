@@ -308,8 +308,13 @@ private fun InGame(
         events.collect { event ->
             when (event) {
                 is GameEvent.ShowInventory -> {
-                    tab = Tab.INVENTORY
-                    showRequest = ShowRequest(event.containerId)
+                    if (event.toggleDeck && tab == Tab.INVENTORY) {
+                        tab = Tab.DECK
+                        showRequest = null
+                    } else {
+                        tab = Tab.INVENTORY
+                        showRequest = ShowRequest(event.containerId)
+                    }
                 }
                 is GameEvent.ShowGarment -> garmentShown = event.itemId
                 GameEvent.ShowDevice -> deviceShown = true

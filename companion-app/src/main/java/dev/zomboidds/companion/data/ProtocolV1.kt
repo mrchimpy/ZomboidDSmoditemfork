@@ -449,7 +449,7 @@ object ProtocolV1 {
     class Request(val name: String, val args: JsonObject)
 
     @Serializable
-    private data class ShowDto(val panel: String = "", val container: String? = null, val item: Long? = null, val id: Long? = null)
+    private data class ShowDto(val toggleDeck: Boolean = false, val panel: String = "", val container: String? = null, val item: Long? = null, val id: Long? = null)
 
     @Serializable
     private data class MenuDto(val menuId: String, val options: List<MenuOptionDto> = emptyList(), val details: List<DetailRowDto> = emptyList())
@@ -483,7 +483,7 @@ object ProtocolV1 {
         if (envelope.type == "show") {
             val dto = json.decodeFromJsonElement<ShowDto>(envelope.data)
             return when (dto.panel) {
-                "inventory" -> ServerMessage.Event(GameEvent.ShowInventory(dto.container))
+                "inventory" -> ServerMessage.Event(GameEvent.ShowInventory(dto.container, dto.toggleDeck))
                 "garment" if dto.item != null -> ServerMessage.Event(GameEvent.ShowGarment(dto.item))
                 "device" -> ServerMessage.Event(GameEvent.ShowDevice)
                 "oven" -> ServerMessage.Event(GameEvent.ShowOven)

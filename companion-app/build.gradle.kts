@@ -95,7 +95,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "dev.zomboidds.companion"
+        applicationId = "dev.zomboidds.companion.ytoggle"
         minSdk = 30 // same as Zomdroid
         targetSdk = 36
         versionCode = 13

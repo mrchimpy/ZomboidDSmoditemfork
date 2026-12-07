@@ -71,7 +71,7 @@ sealed interface GameEvent {
      * the mod kept the game's window closed so the app can show it. [containerId] is the container
      * the game would have opened.
      */
-    data class ShowInventory(val containerId: String?) : GameEvent
+    data class ShowInventory(val containerId: String?, val toggleDeck: Boolean = false) : GameEvent
 
     /** The player chose Inspect on a garment in the game: the app shows its garment panel. */
     data class ShowGarment(val itemId: Long) : GameEvent
